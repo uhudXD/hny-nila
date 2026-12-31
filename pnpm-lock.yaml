@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/figtree':
-        specifier: ^6.0.0
-        version: 6.0.0
       '@tailwindcss/vite':
         specifier: ^4
         version: 4.3.5(vite@8.4.6(@types/node@24.19.5)(jiti@2.7.0))
@@ -26,9 +23,6 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
-      lucide-react:
-        specifier: ^1.97.0
-        version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -270,9 +264,6 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
-
-  '@fontsource-variable/figtree@6.0.0':
-    resolution: {integrity: sha512-fJjZUuNjKa3b/zyJzZC6+47M28sVtfJbaQjHziDSazPwhd+YpV9M967ygkPwVSvm6KHoZWBLG1aOruprrYh2Iw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1325,15 +1316,6 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lucide-react@1.97.0:
-    resolution: {integrity: sha512-2rQUrjTLA4C1kz0u7cG1TqnO01Ys80NhLFv0USPCGLTRc3O4gUkkYuePkyoxC1dxNpx05OiWggv76Wzm1GG5Pw==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
   magic-string@1.5.4:
     resolution: {integrity: sha512-h3hh94s2g376Fvz58EmyQopu6y+lwzlFt16iMSfhm8WY9NMCxbBszS/n6vrFU8HwZZOc+INayL+kqTi6wcOtPw==}
 
@@ -2131,8 +2113,6 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
-
-  '@fontsource-variable/figtree@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -3038,12 +3018,6 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-    optionalDependencies:
-      '@types/react': 19.3.4
-
   magic-string@1.5.4:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -3482,3 +3456,4 @@ snapshots:
       zod: 4.6.7
 
   zod@4.6.7: {}
+

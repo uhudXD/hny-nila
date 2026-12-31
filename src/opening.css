@@ -1,0 +1,92 @@
+.opening {
+  display: grid;
+  grid-template-rows: auto minmax(0, auto) auto;
+  align-content: center;
+  justify-items: center;
+  row-gap: clamp(12px, 4dvh, 40px);
+  padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom));
+  text-align: center;
+  background: radial-gradient(ellipse at 75% 42%, color-mix(in srgb, var(--lavender) 9%, transparent), transparent 60%), var(--gradient-sky);
+}
+.night-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.night-sky svg { position: absolute; width: 8px; fill: var(--gold-medium); opacity: .72; }
+.night-sky svg:nth-child(3n + 1) { width: 10px; fill: var(--lavender); }
+.opening-copy { padding-inline: 12px; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: var(--text-eyebrow);
+  letter-spacing: .23em;
+  color: var(--gold-medium);
+}
+.eyebrow::before, .eyebrow::after { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .5; }
+.opening h1 { margin-block: 12px; font-size: clamp(2.4rem, 12vw, 3.5rem); line-height: 1.12; letter-spacing: -.055em; }
+.opening h1 em { color: var(--gold-primary); }
+.invitation { max-width: 27ch; margin-inline: auto; line-height: 1.5; color: var(--muted-foreground); }
+.midnight-clock { width: min(84%, 336px, 44dvh); height: 100%; min-height: 0; max-height: 44dvh; aspect-ratio: 1; filter: drop-shadow(0 8px 12px var(--midnight)); }
+.wish-button { min-width: 184px; min-height: 48px; }
+.wish-action p { margin-top: 12px; font-size: var(--text-caption); color: var(--muted-foreground); }
+@media (max-height: 460px) {
+  .opening { row-gap: 6px; }
+  .opening h1 { margin-block: 4px; font-size: 2rem; }
+  .invitation { max-width: none; font-size: var(--text-small); }
+  .midnight-clock { width: min(44dvh, 70%); }
+  .wish-action p { margin-top: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening h1, .invitation, .wish-action { animation: var(--animate-fade-in), var(--animate-slide-up); }
+  .invitation { animation-delay: 80ms; }
+  .midnight-clock { animation: var(--animate-soft-reveal); animation-delay: 120ms; }
+  .wish-action { animation-delay: 200ms; }
+  .night-sky svg:nth-child(3n + 1) { animation: var(--animate-twinkle); animation-duration: var(--duration-float); }
+}
+
+.opening[data-phase="transition"] {
+  --hand-travel: 1500ms;
+  --midnight-hold: 500ms;
+  --departure-start: calc(var(--hand-travel) + var(--midnight-hold));
+}
+[data-phase="transition"] .wish-action {
+  animation: fade-out var(--duration-reveal) ease-out forwards;
+}
+[data-phase="transition"] .wish-button:disabled { opacity: 1; }
+[data-phase="transition"] #hour-hand { --start-angle: -.5deg; }
+[data-phase="transition"] #minute-hand { --start-angle: -6deg; }
+[data-phase="transition"] :is(#hour-hand, #minute-hand) {
+  animation: hand-to-midnight var(--hand-travel) ease-in-out both;
+}
+[data-phase="transition"] .frame-highlight {
+  filter: drop-shadow(0 0 3px var(--primary));
+  animation: frame-brighten var(--hand-travel) ease-in forwards;
+}
+[data-phase="transition"] .midnight-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple var(--midnight-hold) ease-out var(--hand-travel) both;
+}
+[data-phase="transition"] .opening-copy {
+  animation: fade-out var(--duration-reveal) ease-in var(--departure-start) forwards;
+}
+[data-phase="transition"] .midnight-clock {
+  animation: clock-departure 680ms ease-in-out var(--departure-start) forwards;
+}
+@keyframes hand-to-midnight {
+  from { transform: rotate(var(--start-angle)); }
+  to { transform: rotate(0deg); }
+}
+@keyframes frame-brighten { to { opacity: .82; } }
+@keyframes ripple {
+  from { opacity: 0; transform: scale(.04); }
+  22% { opacity: .5; }
+  to { opacity: 0; transform: scale(1.06); }
+}
+@keyframes clock-departure {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(.86); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening[data-phase="transition"] { --hand-travel: 0ms; --midnight-hold: 0ms; }
+  [data-phase="transition"] .midnight-pulse { animation: none; }
+}

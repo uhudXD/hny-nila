@@ -1,0 +1,438 @@
+.chapter-progress {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 1;
+  pointer-events: none;
+}
+.chapter-progress span {
+  width: 4px;
+  height: 4px;
+  border-radius: 8px;
+  background: var(--soft-purple);
+}
+.chapter-progress [data-current="true"] {
+  width: 14px;
+  background: var(--gold-medium);
+}
+.chapter-progress [data-complete="true"] {
+  background: var(--muted-foreground);
+}
+.chapter-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: max(36px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  animation: fade-in 360ms ease-out both;
+}
+.chapter-stage[data-leaving="true"] {
+  animation: chapter-out 340ms ease-in both;
+}
+@keyframes chapter-out {
+  to {
+    opacity: 0;
+  }
+}
+.chapter-stage section {
+  position: relative;
+  flex: none;
+  margin: auto;
+  width: 100%;
+}
+.chapter-stage:has(.greeting, .finale) > canvas {
+  mask-image: radial-gradient(
+    ellipse 38% 20% at center,
+    transparent 15%,
+    black 100%
+  );
+}
+.chapter-next,
+.finale button {
+  margin-top: clamp(16px, 3dvh, 28px);
+  animation: fade-in 380ms ease-out both;
+}
+.wish-chapter,
+.finale {
+  color: var(--gold-light);
+}
+.opening .wish-chapter h1,
+.opening .finale h1 {
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  letter-spacing: -0.035em;
+}
+.motif-trigger {
+  display: block;
+  margin: 0 auto;
+  color: var(--gold-medium);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.motif-trigger:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.motif-trigger:disabled {
+  cursor: default;
+}
+.motif-trigger svg {
+  width: min(64vw, 29dvh, 240px);
+  margin: auto;
+  overflow: visible;
+}
+.motif-trigger .motif-prompt {
+  display: block;
+  font-size: var(--text-small);
+}
+.wish-message {
+  max-width: 33ch;
+  margin: 8px auto 0;
+  font: 400 clamp(1rem, 2.5dvh, 1.2rem)/1.55 var(--font-heading);
+  color: var(--cream);
+  text-wrap: pretty;
+}
+.wish-message p + p {
+  margin-top: 10px;
+}
+@keyframes wish-arrives {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-motif="letter"] .wish-message {
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+[data-motif="letter"] .wish-message p:first-child,
+[data-motif="letter"] .wish-message p:last-child,
+.finale-closing {
+  font: 400 1.65rem/1.25 var(--font-wish);
+  color: var(--gold-primary);
+}
+[data-motif="moon"] .motif-body {
+  transform: rotate(-8deg);
+}
+[data-motif="star"] .motif-body {
+  filter: drop-shadow(0 0 2px var(--gold-dark));
+}
+.wish-spark {
+  opacity: 0;
+}
+[data-opened="true"] .wish-spark {
+  animation: scatter 900ms ease-out both;
+}
+@keyframes scatter {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+[data-motif="heart"][data-opened="true"] .motif-body {
+  animation: fade-out 650ms ease-out forwards;
+}
+[data-motif="comet"][data-opened="true"] .motif-body {
+  animation: shoot 750ms ease-in both;
+}
+@keyframes shoot {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(5px, -3px);
+  }
+  65% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(136px, -85px);
+  }
+}
+[data-opened="true"] .motif-orbit {
+  animation: orbit-departs var(--duration-reveal) ease-out both;
+}
+@keyframes orbit-departs {
+  from {
+    opacity: 0.36;
+  }
+  to {
+    opacity: 0;
+  }
+}
+[data-motif="star"][data-opened="true"] .motif-body {
+  animation: star-turn 800ms var(--ease-reveal) both;
+}
+@keyframes star-turn {
+  to {
+    transform: rotate(45deg);
+  }
+}
+.letter-flap,
+.letter-flap-back {
+  transform-origin: 0 -37px;
+}
+.letter-flap {
+  transition: transform 240ms ease-in;
+}
+.letter-flap-back {
+  transform: scaleY(0);
+  transition: transform 280ms ease-out 240ms;
+}
+[data-opened="true"] .letter-flap {
+  transform: scaleY(0);
+}
+[data-opened="true"] .letter-flap-back {
+  transform: scaleY(-0.84);
+}
+.letter-paper {
+  transition: transform 520ms var(--ease-reveal) 430ms;
+}
+[data-opened="true"] .letter-paper {
+  transform: translateY(-34px);
+}
+.finale-closing {
+  margin: 16px auto 4px;
+}
+@media (max-height: 550px) {
+  .motif-trigger svg {
+    width: min(32dvh, 160px);
+  }
+}
+
+:root[data-paused] *,
+:root[data-paused] *::before,
+:root[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+.chapter-stage {
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+}
+.chapter-stage h1:focus,
+.wish-message:focus {
+  outline: none;
+}
+.chapter-progress span {
+  transition:
+    width 280ms ease,
+    background-color 280ms ease;
+}
+.chapter-stage button {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.chapter-next,
+.finale button {
+  padding-inline: 22px;
+}
+.chapter-stage .chapter-next:disabled {
+  visibility: hidden;
+  animation: none;
+}
+.chapter-stage h1 {
+  text-wrap: balance;
+}
+.motif-trigger {
+  max-width: 100%;
+  padding-inline: 12px;
+}
+.motif-trigger .motif-prompt {
+  line-height: 1.5;
+  color: var(--cream);
+  text-decoration: none;
+
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    opacity 180ms ease,
+    grid-template-rows 360ms var(--ease-reveal);
+}
+.motif-trigger:disabled .motif-prompt {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.motif-trigger:active:not(:disabled) svg {
+  scale: 0.97;
+}
+.motif-trigger svg {
+  transition: scale 160ms ease;
+}
+.wish-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 580ms var(--ease-reveal);
+  visibility: hidden;
+}
+.wish-fold > div {
+  overflow: hidden;
+  min-height: 0;
+  padding-inline: 6px;
+}
+[data-opened="true"] .wish-fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+[data-opened="true"] .wish-message {
+  animation: wish-arrives 650ms var(--ease-reveal) both;
+}
+.wish-fold .chapter-next {
+  margin-bottom: 6px;
+}
+[data-motif="moon"] .wish-message {
+  font-style: italic;
+  color: var(--cream);
+}
+[data-motif="letter"] .letter-paper {
+  stroke: var(--gold-medium);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-opened="false"] .motif-trigger svg {
+    animation: motif-drift 5.5s ease-in-out infinite;
+  }
+  @keyframes motif-drift {
+    50% {
+      translate: 0 -3px;
+    }
+  }
+  @media (hover: hover) {
+    .motif-trigger:hover:not(:disabled) svg {
+      scale: 1.025;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-stage *,
+  .chapter-stage {
+    animation-delay: 0s !important;
+  }
+}
+.finale-closing {
+  animation: finale-signature 640ms var(--ease-reveal) 160ms both;
+}
+@keyframes finale-signature {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.chapter-stage[data-leaving="false"] {
+  animation: chapter-in 420ms var(--ease-reveal) both;
+}
+@keyframes chapter-in {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter-stage {
+    translate: none !important;
+  }
+}
+
+.motif-prompt > span {
+  min-height: 0;
+  overflow: hidden;
+}
+.motif-prompt > span::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 6px auto 0;
+  background: var(--gold-medium);
+  opacity: 0.65;
+}
+.motif-trigger {
+  --art-width: min(64vw, 29dvh, 240px);
+  --open-width: min(48vw, 20dvh, 164px);
+}
+.motif-trigger svg {
+  width: var(--art-width);
+  transition:
+    width 540ms var(--ease-reveal),
+    scale 160ms ease;
+}
+[data-opened="true"] .motif-trigger svg {
+  width: var(--open-width);
+}
+[data-motif="heart"],
+[data-motif="comet"] {
+  --departure-delay: 760ms;
+}
+:is([data-motif="heart"], [data-motif="comet"])[data-opened="true"]
+  .motif-trigger
+  svg {
+  width: 0;
+  transition-delay: var(--departure-delay), 0ms;
+}
+[data-opened="true"] .motif-trigger {
+  min-height: 0;
+}
+[data-motif="letter"] .wish-message {
+  max-width: 32ch;
+  line-height: 1.6;
+}
+[data-motif="letter"] .wish-message p:last-child {
+  margin-top: 16px;
+}
+.chapter-stage .chapter-next {
+  gap: 9px;
+}
+.chapter-next::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+.finale .chapter-next::after {
+  display: none;
+}
+@media (max-height: 550px) {
+  .motif-trigger {
+    --art-width: min(32dvh, 160px);
+    --open-width: min(22dvh, 102px);
+  }
+  .chapter-stage {
+    padding-block: max(27px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motif-trigger svg,
+  .letter-paper,
+  .letter-flap-back {
+    transition-delay: 0s !important;
+  }
+}
