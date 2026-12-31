@@ -1,12 +1,12 @@
 export const recipient = {
-  name: "Nilla Ellyana",
+  name: "Nila",
   chapters: [
     {
       motif: "star",
       title: "Happiness",
       prompt: "Touch the glowing star",
       message: [
-        "May your days be filled with happiness, Nilla. May you find a little reason to smile even on an ordinary Tuesday.",
+        "May your days be filled with happiness, Nila. May you find a little reason to smile even on an ordinary Tuesday.",
       ],
       next: "Find a little peace",
     },
@@ -39,16 +39,16 @@ export const recipient = {
     },
     {
       motif: "letter",
-      title: "A Letter for Nilla",
+      title: "A Letter for Nila",
       prompt: "Break the seal",
       message: [
-        "Dear Nilla,",
+        "Dear Nila,",
         "May 2027 be kinder to you.",
         "When you look back on this year, I hope you remember the people who made you laugh, the days you surprised yourself, and the small moments you wanted to keep.",
-        "Happy New Year, Nilla. ♡",
+        "Happy New Year, Nila. ♡",
       ],
       next: "Light up the sky",
     },
   ],
-  finale: { title: "Here's to 2027", closing: "Happy New Year, Nilla. ♡" },
+  finale: { title: "Here's to 2027", closing: "Happy New Year, Nila. ♡" },
 } as const
