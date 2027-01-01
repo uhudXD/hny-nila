@@ -1,5 +1,5 @@
 export const recipient = {
-  name: "Nila",
+  name: "Nila Ellyana",
   chapters: [
     {
       motif: "star",
